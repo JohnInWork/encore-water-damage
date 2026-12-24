@@ -1,0 +1,122 @@
+:root {
+  --r-btn: 2px;
+  --ink: #1c1e37;
+  --brand: #0a4e7b;
+  --paper: #fff;
+  --accent: #f40000;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --disp: Geist, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 17px/1.5 Geist,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(640px, 100svh);
+  overflow: hidden;
+  background: #c9d2d8 url(../img/truck.jpg) 50% 60% / cover no-repeat;
+  isolation: isolate;
+}
+.glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.is-gl .glass {
+  opacity: 1;
+}
+/* без WebGL — затемнение, чтобы белый заголовок читался на фотографии */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, rgb(7 48 76 / 0.86), rgb(10 78 123 / 0.35) 70%);
+}
+.is-gl.hero::before {
+  display: none;
+}
+/* пока стекло загружается, запасной белый заголовок не мелькает */
+.gl-try .hero:not(.is-gl) h1,
+.gl-try .hero:not(.is-gl)::before {
+  opacity: 0;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(26px, 4.4vh, 48px);
+  padding: 8px clamp(20px, 3.4vw, 52px) clamp(28px, 5vh, 56px);
+  pointer-events: none;
+}
+.body > * {
+  pointer-events: auto;
+}
+h1 {
+  margin: 0;
+  max-width: 13em;
+  font: 700 clamp(42px, 6.7vw, 112px)/0.96 var(--disp);
+  letter-spacing: -0.045em;
+  color: #fff;
+  text-shadow: 0 2px 30px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* настоящий текст поверх стекла: капли на него не попадают, под буквами туман не стирается */
+h1 .city {
+  white-space: nowrap;
+}
+h1 .city {
+  color: #aad4ec;
+}
+.is-gl h1 {
+  text-shadow: none;
+}
+.is-gl h1:not(.is-written) {
+  --m: linear-gradient(97deg, #000 calc(var(--w, 0) * 122% - 22%), transparent calc(var(--w, 0) * 122%));
+  -webkit-mask: var(--m);
+  mask: var(--m);
+  mask-clip: no-clip;
+}
+
+@keyframes ring {
+  20% {
+    transform: rotate(-14deg);
+  }
+  45% {
+    transform: rotate(11deg);
+  }
+  70% {
+    transform: rotate(-6deg);
+  }
+}

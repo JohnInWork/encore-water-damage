@@ -1,0 +1,3 @@
+/* Капли под карточками «Before we arrive»: слой между карточкой и следующим блоком (drip.js) */
+.drip { position: absolute; z-index: 2; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .drip { display: none; } }

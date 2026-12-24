@@ -1,0 +1,55 @@
+/* #cost: образцы материалов сохнут, пока вытягиваешь рулетку. Без WebGL остаётся прежняя схема сроков. */
+.cost { overflow-x: clip; }
+.cost__cv { position: absolute; inset: 0 0 auto; width: 100%; height: calc(100% + 90px); pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.cost.is-live .cost__cv { opacity: 1; }
+.cost__in { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: clamp(28px, 4.6vw, 76px); }
+.cost__text { padding-top: 6px; }
+.cost__text .lede { margin-top: clamp(16px, 2vw, 24px); }
+.cost__lead { margin-top: 26px; }
+.cost__more { margin-top: 28px; }
+.cost__stage { position: relative; min-height: 470px; }
+.cost__tape { grid-column: 1 / -1; position: relative; height: 164px; margin-top: 26px; }
+.cost__notes { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2.9fr); column-gap: 40px; }
+.cost__notes p { margin: 0; max-width: 31em; color: var(--text); font-size: 17px; line-height: 1.45; text-wrap: pretty; transition: color .35s ease; }
+.cost.is-live .cost__notes p { color: var(--quiet); } .cost.is-live .cost__notes p.is-on { color: var(--ink); }
+
+.cost__keys { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; font-weight: 600; font-size: 16.5px; letter-spacing: -.01em; }
+.cost__keys li:not(:has(button)) { padding: 13px 16px; border-radius: var(--r-card); background: #fff; }
+.cost__keys button { width: 100%; padding: 14px 17px 15px; border: 0; border-radius: var(--r-card); background: #fff; color: var(--ink); font: inherit; letter-spacing: inherit; line-height: 1.15; text-align: left; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 3px 0 #cfdce4, 0 14px 18px -12px rgb(8 30 46 / .5); transition: transform .28s var(--spring), box-shadow .2s ease, background .25s ease, color .25s ease; }
+.cost__keys button:hover { background: #fbfdfe; transform: translateY(-1px); box-shadow: 0 4px 0 #cfdce4, 0 18px 20px -12px rgb(8 30 46 / .5); }
+.cost__keys button:active { transform: translateY(3px); box-shadow: 0 0 0 #cfdce4, 0 3px 5px -3px rgb(8 30 46 / .5); transition-duration: .06s; }
+.cost__keys button[aria-pressed="true"] { background: var(--brand); color: #fff; transform: translateY(2px); box-shadow: 0 1px 0 #07304c, 0 5px 7px -5px rgb(8 30 46 / .6); }
+.cost__keys button:focus-visible, .cost__grab:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+.cost__mat { position: absolute; margin: 0; font-size: 16px; line-height: 1.25; opacity: 0; transition: opacity .5s ease .2s; pointer-events: none; }
+.cost__mat b { display: block; font-weight: 600; letter-spacing: -.01em; color: var(--ink); } .cost__mat span { color: var(--quiet); }
+.cost.is-live .cost__mat { opacity: 1; }
+.cost__grab { position: absolute; left: 0; top: 0; border-radius: 14px; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.cost__grab.is-held { cursor: grabbing; }
+.cost__tape { touch-action: pan-y; }
+
+/* без WebGL: схема сроков на месте рулетки */
+.cost .tl { grid-column: 1 / -1; margin-bottom: 18px; } .cost .tl__lane { background: none; padding: 0; } .cost .tl__days { padding: 0; }
+.cost .tl__bar--dry { grid-column: 1 / 4; } .cost .tl__bar--maybe { grid-column: 4 / 6; } .cost .tl__bar--fix { grid-column: 6; background: var(--ink); padding-left: 16px; }
+.cost.is-live .tl { display: none; }
+.cost.is-flat .cost__stage, .cost.is-flat .cost__tape, .cost.is-flat .cost__cv, .no-js .cost__stage, .no-js .cost__tape { display: none; }
+.cost.is-flat .cost__in { grid-template-columns: minmax(0, 1fr); } .cost.is-flat .cost__text { max-width: 720px; margin-bottom: 44px; }
+
+@media (max-width: 1180px) and (min-width: 901px) { .cost__keys { grid-template-columns: minmax(0, 1fr); justify-content: stretch; max-width: 300px; } }
+@media (max-width: 900px) {
+  .cost__in, .cost.is-flat .cost__in { grid-template-columns: minmax(0, 1fr); }
+  .cost__text { display: contents; } .cost__text > *, .cost__notes { order: 5; } .cost__text > .h2, .cost__text > .lede { order: 0; } .cost__stage { order: 1; } .cost__tape { order: 2; } .cost .tl { order: 2; margin-top: 30px; }
+  .cost__text > .cost__more { justify-self: start; order: 6; }
+  .cost__stage { min-height: 0; height: min(66vw, 460px); margin-top: 38px; }
+  .cost__tape { height: clamp(104px, 20vw, 150px); margin-top: 16px; }
+  .cost__lead { margin-top: 14px; } .cost__notes { margin-top: 30px; }
+}
+@media (max-width: 560px) {
+  .cost__keys { grid-template-columns: auto auto auto; justify-content: stretch; font-size: 14.5px; } .cost__keys button { height: 100%; padding: 11px 11px 12px; white-space: normal; }
+  .cost__stage { height: 336px; margin-top: 32px; } .cost__mat { font-size: 14px; }
+  .cost__tape { height: 96px; }
+  .cost__notes { grid-template-columns: minmax(0, 1fr); row-gap: 12px; } .cost__notes p { font-size: 16px; }
+  .cost .tl__days { font-size: 12.5px; } .cost .tl__bar { padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .cost__cv, .cost__mat, .cost__notes p, .cost__keys button { transition: none; } }

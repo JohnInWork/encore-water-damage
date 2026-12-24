@@ -1,0 +1,53 @@
+/* Блок «The water you see is only part of the problem»: тёмный экран от края до края, пол соседнего блока стоит прямо на нём. */
+.hidden { padding: 0; scroll-margin-top: -104px; }
+.process:not(.is-live) + .hidden { margin-top: clamp(56px, 7.4vw, 116px); }
+.hidden__sheet { max-width: none; border-radius: 0; background: var(--deep); padding: calc(74px + clamp(28px, 4vw, 56px)) max(var(--pad), calc((100% - 1320px) / 2)) clamp(56px, 6vw, 96px); }
+
+.hidden.is-live .xray { display: none; }
+/* текст едет обычной прокруткой, сцена стоит на весь экран под ним */
+.hidden.is-live .hidden__sheet { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0; padding: 0; overflow: visible; position: relative; }
+.hidden.is-live .hidden__sheet > div:first-child { grid-area: 1 / 1; position: relative; z-index: 2; pointer-events: none; width: min(500px, 38vw); margin-left: max(var(--pad), calc((100% - 1320px) / 2)); padding: calc(74px + clamp(20px, 5.6svh, 60px)) 0 54svh; }
+.under { grid-area: 1 / 1; position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.under__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease; }
+.is-ready .under__cv { opacity: 1; }
+.under__mark { display: block; height: 0; }
+/* срез пола соседнего блока и тень под ним */
+.under__cut { position: relative; z-index: 1; display: block; width: 100%; height: clamp(30px, 3.1vw, 46px); }
+.hidden.is-live .hidden__sheet::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 170px; background: linear-gradient(rgb(3 14 23 / .78), rgb(3 14 23 / .26) 38%, transparent); pointer-events: none; }
+.under__lb { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; white-space: nowrap; font: 500 15px/1 var(--disp); letter-spacing: -0.01em; color: #cfe0ec; }
+
+/* три места, где прячется вода: ярче тот, что сейчас разобран на сцене */
+.is-live .hidden__items { display: grid; gap: 56svh; margin: 38svh 0 0; }
+.is-live .hitem, .is-live .hitem.is-on { display: block; padding: 0; background: none; }
+.is-live .hitem .h3 { font-size: clamp(25px, 2.15vw, 31px); line-height: 1.12; letter-spacing: -0.025em; }
+.is-live .hitem button { display: block; padding: 0 0 12px; pointer-events: auto; color: rgb(255 255 255 / .56); transition: color .45s ease; }
+.is-live .hitem .txt { margin: 0; overflow: visible; font-size: clamp(17px, 1.28vw, 18.5px); line-height: 1.52; opacity: .5; transition: opacity .45s ease; }
+.is-live .hitem button:hover, .is-live .hitem.is-cur button { color: #fff; }
+.is-live .hitem.is-cur .txt { opacity: 1; }
+.under__hint { position: absolute; left: max(var(--pad), calc((100% - 1320px) / 2)); bottom: 34px; margin: 0; }
+.under__hint button { all: unset; position: relative; cursor: pointer; font: 500 16px/1.3 var(--disp); color: #aac8d8; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; transition: color .2s ease; }
+.under__hint button::after { content: ""; position: absolute; inset: -12px -10px; }
+.under__hint button:hover { color: #fff; } .under__hint button:active { transform: translateY(1px); } .under__hint button:focus-visible { outline: 2px solid #fff; outline-offset: 6px; border-radius: var(--r-btn); }
+
+@media (min-width: 901px) and (max-height: 740px) { .hidden.is-live .hidden__sheet > div:first-child { padding-top: calc(74px + 2.6svh); } .is-live .hidden__sheet .h2 { font-size: min(4.1vw, 7.4svh); } }
+
+@media (max-width: 900px) {
+  .hidden.is-live .hidden__sheet { display: block; }
+  .hidden.is-live .hidden__sheet > div:first-child { width: auto; margin: 0; padding: 60px var(--pad) 0; }
+  .hidden.is-live .hidden__sheet::after { content: ""; display: block; height: 220svh; }
+  .under { min-height: 520px; }
+  .under__lb { display: none; }
+  .under .hidden__items { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(58px + 12px + 26px + env(safe-area-inset-bottom)); margin: 0; gap: 0; pointer-events: none; }
+  .under .hitem { grid-area: 1 / 1; align-self: end; opacity: 0; will-change: transform, opacity; }
+  .under .hitem .h3 { font-size: 22px; } .under .hitem button { padding: 0 0 7px; color: #fff; pointer-events: none; }
+  .under .hitem .txt { font-size: 16px; opacity: 1; }
+  .under .under__hint { left: var(--pad); bottom: calc(58px + 12px + 14px + env(safe-area-inset-bottom)); }
+}
+
+/* без анимации: всё раскрыто сразу, сцена неподвижна */
+.hidden.is-calm .hidden__sheet::after { content: none; }
+.hidden.is-calm .hidden__sheet { min-height: 100svh; }
+.hidden.is-calm .hidden__sheet > div:first-child { padding-bottom: 72px; }
+.is-calm .hidden__items { gap: 28px; margin-top: clamp(24px, 5svh, 48px); }
+.is-calm .hitem button { color: #fff; cursor: default; } .is-calm .hitem .txt { opacity: 1; }
+@media (max-width: 900px) { .hidden.is-calm .under { position: relative; height: 78svh; } }
